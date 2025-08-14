@@ -74,10 +74,6 @@ snapshots:
 tests:
   +store_failures: true
 
-# Documentation configuration for Lightdash
-docs:
-  generate: true
-
 # Variables that can be referenced in models
 vars:
   # Lightdash-specific variables
