@@ -1,0 +1,110 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'my_lightdash_project'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'my_lightdash_project'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"  # directory which will store compiled SQL files
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/reference/model-configs
+models:
+  my_lightdash_project:
+    # Config indicated by + and applies to all files under models/example/
+    +materialized: table
+    
+    # Staging models - typically materialized as views
+    staging:
+      +materialized: view
+      +docs:
+        node_color: "#F7A072"
+    
+    # Intermediate models - typically materialized as views
+    intermediate:
+      +materialized: view
+      +docs:
+        node_color: "#8FAADC"
+    
+    # Mart models - typically materialized as tables for performance
+    marts:
+      +materialized: table
+      +docs:
+        node_color: "#52854C"
+      
+      # Core business logic models
+      core:
+        +materialized: table
+        
+      # Finance models
+      finance:
+        +materialized: table
+        
+      # Marketing models  
+      marketing:
+        +materialized: table
+
+# Seeds configuration
+seeds:
+  my_lightdash_project:
+    +materialized: table
+
+# Snapshot configuration
+snapshots:
+  my_lightdash_project:
+    +materialized: snapshot
+
+# Test configuration
+tests:
+  +store_failures: true
+
+# Documentation configuration for Lightdash
+docs:
+  generate: true
+
+# Variables that can be referenced in models
+vars:
+  # Lightdash-specific variables
+  lightdash:
+    # Set timezone for date/time calculations
+    timezone: 'UTC'
+    
+  # Date range variables commonly used in analytics
+  start_date: '2020-01-01'
+  
+  # Feature flags for conditional model building
+  enable_advanced_metrics: true
+
+# Lightdash-optimized configurations
+# These help ensure your models work well with Lightdash
+on-run-start:
+  - "{{ log('Starting dbt run for Lightdash project', info=true) }}"
+
+on-run-end:
+  - "{{ log('Completed dbt run for Lightdash project', info=true) }}"
+
+# Query comment to help identify dbt-generated queries in your warehouse
+query-comment:
+  comment: 'dbt_lightdash_{{ node.name }}_{{ run_started_at }}'
+  append: true
+
+# Dispatch configuration for cross-database compatibility
+dispatch:
+  - macro_namespace: dbt
+    search_order: ['my_lightdash_project', 'dbt']
